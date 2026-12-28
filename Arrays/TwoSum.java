@@ -30,6 +30,28 @@
  * Time Complexity: O(N) average
  * Space Complexity: O(N)
  */
+
+/*
+ * Observation:
+ *
+ * When multiple pairs satisfy the target condition, the
+ * Brute Force and HashMap approaches may return different
+ * valid pairs because their searching mechanisms differ.
+ *
+ * Example:
+ * arr = [1, 2, 3, 4, 5]
+ * target = 6
+ *
+ * Brute Force returns indices [0, 4] -> 1 + 5 = 6
+ * HashMap returns indices [1, 3] -> 2 + 4 = 6
+ *
+ * Both outputs are correct because both pairs satisfy
+ * the given target condition.
+ *
+ * Note: The problem generally requires any valid pair,
+ * not necessarily the same pair from both approaches.
+ */
+
 import java.util.*;
 public class TwoSum {
     public static void main(String[] args) {
