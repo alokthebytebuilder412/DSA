@@ -30,54 +30,43 @@
  * Time Complexity: O(N) average
  * Space Complexity: O(N)
  */
-
-/*
- * Observation:
- *
- * When multiple pairs satisfy the target condition, the
- * Brute Force and HashMap approaches may return different
- * valid pairs because their searching mechanisms differ.
- *
- * Example:
- * arr = [1, 2, 3, 4, 5]
- * target = 6
- *
- * Brute Force returns indices [0, 4] -> 1 + 5 = 6
- * HashMap returns indices [1, 3] -> 2 + 4 = 6
- *
- * Both outputs are correct because both pairs satisfy
- * the given target condition.
- *
- * Note: The problem generally requires any valid pair,
- * not necessarily the same pair from both approaches.
- */
-
+import java.sql.SQLOutput;
 import java.util.*;
 public class TwoSum {
     public static void main(String[] args) {
         Scanner sc=new Scanner(System.in);
         int n=sc.nextInt();
+        if(n<2){
+            System.out.println("Invalid Array size");
+            System.exit(-1);
+        }
         int[]arr=new int[n];
         for(int i=0;i<n;i++){
             arr[i]=sc.nextInt();
         }
-        int tar=sc.nextInt();
-        int [] res=optimized(arr, tar);
-        System.out.println("the first id is: "+res[0]);
-        System.out.println("The second id is: "+res[1]);
 
-    }
-    private static int[] BruteForce(int []arr, int tar){
-        for(int i=0;i<arr.length;i++){
-            for(int j=i+1;j<arr.length;j++){
-                if(arr[i]+arr[j]==tar){
-                    return new int[]{i,j};
-                }
-            }
+        int tar=sc.nextInt();
+        int [] res=twoSum(arr, tar);
+        if(res.length==0){
+            System.out.println("No pair found");
         }
-        return new int[]{};
+        else{
+            System.out.println("The first id is: "+res[0]);
+            System.out.println("The second id is: "+res[1]);
+        }
+        sc.close();
     }
-    private static int[] optimized(int []arr, int tar){
+//    private static int[] BruteForce(int []arr, int tar){
+//        for(int i=0;i<arr.length;i++){
+//            for(int j=i+1;j<arr.length;j++){
+//                if(arr[i]+arr[j]==tar){
+//                    return new int[]{i,j};
+//                }
+//            }
+//        }
+//        return new int[]{};
+//    }
+    private static int[] twoSum(int []arr, int tar){
         HashMap<Integer,Integer>mp=new HashMap<>();
         int n=arr.length;
         for(int i=0;i<n;i++){
