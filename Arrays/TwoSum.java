@@ -40,8 +40,7 @@ public class TwoSum {
             arr[i]=sc.nextInt();
         }
         int tar=sc.nextInt();
-//      int [] res=BruteForce(arr, tar);
-        int [] res=BruteForce(arr, tar);
+        int [] res=optimized(arr, tar);
         System.out.println("the first id is: "+res[0]);
         System.out.println("The second id is: "+res[1]);
 
