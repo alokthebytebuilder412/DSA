@@ -32,7 +32,7 @@ public class BasicOperations {
 
         // Adding an element at a specific position
         System.out.println("Add Middle");
-        head=addMiddle(head,1,3);
+        head=addAt(head,1,3);
         printList(head);
 
         //Deleting first node
@@ -47,7 +47,7 @@ public class BasicOperations {
 
         // Deleting a node at a specific position
         System.out.println("Delete Middle");
-        head=deleteMiddle(head,2);
+        head=deleteAt(head,2);
         printList(head);
     }
     /*
@@ -115,7 +115,7 @@ public class BasicOperations {
      * Time Complexity: O(n)
      * Auxiliary Space: O(1)
      */
-    private static Node addMiddle(Node head, int data, int pos){
+    private static Node addAt(Node head, int data, int pos){
         // Negative positions are invalid.
         if(pos<0){
             System.out.println("Invalid input");
@@ -219,7 +219,7 @@ public class BasicOperations {
      * Time Complexity: O(n)
      * Auxiliary Space: O(1)
      */
-    private static Node deleteMiddle(Node head,int pos){
+    private static Node deleteAt(Node head,int pos){
         // Negative positions are invalid.
         if(pos<0){
             System.out.println("Invalid position of deletion");
